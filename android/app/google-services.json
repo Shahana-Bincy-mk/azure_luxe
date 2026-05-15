@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "221049107920",
+    "project_id": "journey-310f0",
+    "storage_bucket": "journey-310f0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:221049107920:android:a2bc3f9147dfdfd47035d5",
+        "android_client_info": {
+          "package_name": "com.example.azure_luxe"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAHlu-P1vKGI4KZhvQPL9t0kRGkuDhjyNc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
