@@ -2,13 +2,27 @@ import 'package:azure_luxe/bn.dart';
 import 'package:azure_luxe/home.dart';
 import 'package:flutter/material.dart';
 
-class SignUpPage extends StatelessWidget {
-   final TextEditingController nameController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController phoneController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
+class SignUpPage extends StatefulWidget {
 
   SignUpPage({super.key});
+
+  @override
+  State<SignUpPage> createState() => _SignUpPageState();
+}
+
+class _SignUpPageState extends State<SignUpPage> {
+   final TextEditingController nameController = TextEditingController();
+
+  final TextEditingController emailController = TextEditingController();
+
+  final TextEditingController phoneController = TextEditingController();
+
+  final TextEditingController passwordController = TextEditingController();
+
+  final _formkey =GlobalKey <FormState>();
+
+ 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -16,6 +30,8 @@ class SignUpPage extends StatelessWidget {
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 30.0),
+          child:Form( 
+            key: _formkey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -33,13 +49,78 @@ class SignUpPage extends StatelessWidget {
               const SizedBox(height: 40),
               
              
-              _buildTextField(label: 'Full Name', icon: Icons.person,controller: nameController),
+              _buildTextField(label: 'Full Name',
+              icon: Icons.person,
+              controller: nameController,
+               validator: (value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter your name';
+    }
+    if (value.length < 3) {
+      return 'Name must be at least 3 characters long';
+    }
+    return null;
+  },
+              ),
               const SizedBox(height: 20),
-              _buildTextField(label: 'Email ID', icon: Icons.email,controller: emailController),
+              _buildTextField(label: 'Email ID',
+               icon: Icons.email,
+               controller: emailController,
+               validator: (value) {
+  if (value == null || value.isEmpty) {
+    return 'please enter email';
+  }
+  
+  // check email format
+  String pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
+  RegExp regex = RegExp(pattern);
+  
+  if (!regex.hasMatch(value)) {
+    return 'please enter a valid email address';
+  }
+  
+  return null;
+},
+               ),
               const SizedBox(height: 20),
-              _buildTextField(label: 'Phone Number', icon: Icons.phone_android,controller: phoneController),
+              _buildTextField(label: 'Phone Number', 
+              icon: Icons.phone_android,
+              controller: phoneController,
+              validator: (value) {
+  if (value == null || value.isEmpty) {
+    return "please enter your phone number";
+  }
+  
+  
+  RegExp phoneRegex = RegExp(r'^[0-9]+$');
+  if (!phoneRegex.hasMatch(value)) {
+    return "please enter numbers only";
+  }
+
+  
+  
+  if (value.length != 10) {
+    return "phone number must be 10 digits";
+  }
+
+  return null;
+},
+              ),
               const SizedBox(height: 20),
-              _buildTextField(label: 'Password', icon: Icons.lock, isObscure: true,controller: passwordController),
+              _buildTextField(label: 'Password',
+               icon: Icons.lock,
+                isObscure: true,
+                controller: passwordController,
+                 validator: (value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter your password';
+    }
+    if (value.length < 6) {
+      return 'Password must be at least 6 characters long';
+    }
+    return null;
+  },
+                ),
               
               const SizedBox(height: 40),
               
@@ -49,12 +130,17 @@ class SignUpPage extends StatelessWidget {
                 height: 55,
                 child: ElevatedButton(
                   onPressed: () {
-                    if (nameController.text.isNotEmpty &&
-                     emailController.text.isNotEmpty &&
-      phoneController.text.isNotEmpty &&
-       passwordController.text.isNotEmpty
-       ) {
+ 
+  if (_formkey.currentState!.validate()) {
     
+    
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const Bn()),
+    );
+    
+  } else {
+   
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text('Please enter valid details'),
@@ -62,15 +148,8 @@ class SignUpPage extends StatelessWidget {
         behavior: SnackBarBehavior.floating,
       ),
     );
-  } else {
-     print("Sign Up Success!");
-    Navigator.pushReplacement(
-  context,
-  MaterialPageRoute(builder: (context) => const Bn()),
-); 
-      
   }
-                  },
+},
                   style: ElevatedButton.styleFrom(
                     backgroundColor:Color(0xFF1E3A5F),
                     shape: RoundedRectangleBorder(
@@ -141,17 +220,21 @@ OutlinedButton.icon(
             ],
           ),
         ),
+        ),
       ),
     );
   }
 
-  
   Widget _buildTextField({required String label, 
   required IconData icon,
   required TextEditingController
   controller,
-   bool isObscure = false}) {
-    return TextField(
+  String? Function(String?)? validator,
+   bool isObscure = false
+   }) {
+    return TextFormField(
+      controller: controller,
+      validator: validator,
       obscureText: isObscure,
       decoration: InputDecoration(
         labelText: label,

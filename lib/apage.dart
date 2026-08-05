@@ -21,7 +21,7 @@ class _ApageState extends State<Apage> {
         backgroundColor:Color(0xFFF0F8FF) ,
         actions: [
           TextButton(onPressed: (){
-            Navigator.push(context, MaterialPageRoute(builder: (context)=>MultiRoleLoginPage()));
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>MultiRoleLoginPage()));
           },
           style: TextButton.styleFrom(
             foregroundColor:Color(0xFF1E3A5F),

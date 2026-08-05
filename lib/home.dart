@@ -65,6 +65,7 @@ CategoryModel(name: 'Transport', image: 'assets/transport.jpg', page: const Tran
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     setState(() {
       _profileImagePath = prefs.getString('profile_pic');
+      globalUserName =prefs.getString('userName') ??'User';
     });
   }
   Widget build(BuildContext context) {
