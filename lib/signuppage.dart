@@ -181,7 +181,7 @@ OutlinedButton.icon(
     // Google Sign-in logic
   },
   icon: Image.asset(
-    'assets/goo.png',
+    'assets/hgooo.jpg',
     height: 60,
   ),
   label: Text("Sign In with Google"),

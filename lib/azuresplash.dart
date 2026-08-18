@@ -53,6 +53,7 @@ class _AzureSplashState extends State<AzureSplash> with SingleTickerProviderStat
    
     _controller.dispose(); 
     super.dispose();
+    
   }
 
   @override

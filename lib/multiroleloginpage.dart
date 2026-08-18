@@ -150,7 +150,7 @@ SizedBox(
                     
                   },
                    icon: Image.asset(
-    'assets/goo.png',
+    'assets/hgooo.jpg',
     height: 60,
   ),
                   label: const Text('Sign In With Google'),

@@ -28,8 +28,8 @@ class _BnState extends State<Bn> {
         backgroundColor: Colors.white,
         selectedItemColor: Color.fromARGB(255, 6, 78, 172),
         unselectedItemColor:Colors.black54,
-        items: const [BottomNavigationBarItem(icon:
-        Icon(Icons.home_outlined,),label:'Home'),
+        items: const
+         [BottomNavigationBarItem(icon:Icon(Icons.home_outlined,),label:'Home'),
         
         BottomNavigationBarItem(icon: Icon(Icons.local_offer,),label: 'Offers',),
         
